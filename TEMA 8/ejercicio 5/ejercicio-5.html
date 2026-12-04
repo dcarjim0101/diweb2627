@@ -1,0 +1,39 @@
+<!--
+
+
+TAREA 1. INSPECCIÓN INICIAL
+
+Problemas encontrados:
+1. La cabecera no tiene espacio interior (padding), aunque debería tenerlo.
+2. La tercera tarjeta no cabe en la fila y baja a la línea siguiente.
+3. El precio sale en verde en lugar de naranja.
+4. Hay espacios excesivos en la cabecera por los márgenes por defecto del título y el párrafo.
+5. Los campos del formulario se salen de su contenedor.
+6. Algunos textos se leen mal por falta de contraste (por ejemplo, el botón al pasar el ratón).
+
+TAREA 2. VARIABLES PERSONALIZADAS
+
+El error estaba en padding: var(espaciado). Le faltaban los dos guiones del nombre de la variable, así que el navegador no la encontraba y no aplicaba el espacio.
+
+Corrección: padding: var(--espaciado);
+
+Además, usé las variables para los colores y espacios repetidos, de forma que toda la página mantenga el mismo estilo.
+
+TAREA 3. MODELO DE CAJAS
+
+Con content-box, el padding, el borde y el margen se suman al ancho de la tarjeta, así que las tres juntas ocupaban más del 100 % del contenedor.
+
+Corrección: cambié a box-sizing: border-box, organicé las tarjetas con display: flex y un espacio (gap) entre ellas, y quité los márgenes. Ahora las tres caben en una fila.
+
+TAREA 4. CASCADA Y ESPECIFICIDAD
+
+Había dos reglas .precio con la misma importancia. Cuando esto pasa, gana la que está más abajo en el archivo, y por eso se aplicaba el verde.
+
+Corrección: borré la regla duplicada y dejé una sola con el color correcto, sin usar !important.
+
+TAREA 5. VALIDACIÓN
+
+Al validar el CSS original, el error principal era var(espaciado). Tras corregirlo y eliminar las reglas duplicadas, el archivo se valida sin errores.
+
+
+-->
